@@ -111,7 +111,7 @@ Document DB · Redis cache · Elasticsearch · Object Storage
 
 ## 维护与上游
 
-当前二次开发版本由 **threetwoa** 维护。上游项目为 [liyupi/mianshiya](https://github.com/liyupi/mianshiya)；上游引用仅用于溯源，不代表当前维护身份。
+原作者：**李鱼皮（[liyupi](https://github.com/liyupi)）**。当前二次开发版本由 **threetwoa** 维护。上游项目为 [liyupi/mianshiya](https://github.com/liyupi/mianshiya)；上游引用仅用于溯源，不代表当前维护身份。
 
 ## 许可证
 
