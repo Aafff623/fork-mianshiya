@@ -21,6 +21,8 @@
 
 ## 能力矩阵
 
+<p align="center"><img src="assets/images/readme/features.png" alt="核心能力总览" width="100%"></p>
+
 | 领域 | 能力 | 主要模块 |
 |---|---|---|
 | 内容 | 题目、题解、标签、专题 | `src/pages/Questions` · `QuestionDetail` |
@@ -29,6 +31,10 @@
 | 互动 | 评论、回复、举报、消息 | `src/components` · `server/src/service` |
 | 治理 | 审核、用户、内容运营 | `src/pages/OpCenter` |
 | 检索 | 条件查询与 Elasticsearch 同步 | `server/src/service/common/esService` |
+
+## 主链路
+
+<p align="center"><img src="assets/images/readme/workflow.png" alt="产品主链路" width="100%"></p>
 
 ## 快速开始
 
@@ -49,7 +55,13 @@ npm run build
 
 > 运行完整功能需要配置 CloudBase、Redis、Elasticsearch 以及邮件/存储等外部服务。不要将密钥提交到仓库。
 
+## 技术栈
+
+<p align="center"><img src="assets/images/readme/tech-stack.png" alt="技术栈分层" width="100%"></p>
+
 ## 架构
+
+<p align="center"><img src="assets/images/readme/architecture.png" alt="系统架构" width="100%"></p>
 
 ```text
 React / Umi Web
@@ -70,12 +82,32 @@ Document DB · Redis cache · Elasticsearch · Object Storage
 
 ## 模块阅读顺序
 
+<p align="center"><img src="assets/images/readme/structure.png" alt="仓库目录结构" width="100%"></p>
+
 1. `config/routes.ts` — 掌握产品信息架构。
 2. `src/layouts/BasicLayout.tsx` — 了解会话、导航和全局边界。
 3. `src/services/` — 确认前后端数据契约。
 4. `src/pages/Questions` 与 `QuestionDetail` — 阅读核心题库流程。
 5. `server/src/service/` — 对照业务校验、缓存和搜索行为。
 6. `cloudfunctions/` — 需要 Serverless 部署时再阅读对应入口。
+
+## 产品画册
+
+| 试题列表组件预览 |
+|:---:|
+| [![试题列表组件](src/components/ExamQuestionList/preview.png)](src/components/ExamQuestionList/preview.png) |
+
+> 完整产品实机图应由可运行环境重新截图；二维码、账号和用户数据必须脱敏。
+
+## 视觉画册
+
+点击缩略图可查看原始矢量图：
+
+| | |
+|:---:|:---:|
+| [![Features](assets/images/readme/features.png)](assets/images/readme/features.svg)<br>**Features** · 核心能力 | [![Architecture](assets/images/readme/architecture.png)](assets/images/readme/architecture.svg)<br>**Architecture** · 系统边界 |
+| [![Tech Stack](assets/images/readme/tech-stack.png)](assets/images/readme/tech-stack.svg)<br>**Tech Stack** · 技术分层 | [![Workflow](assets/images/readme/workflow.png)](assets/images/readme/workflow.svg)<br>**Workflow** · 主链路 |
+| [![Structure](assets/images/readme/structure.png)](assets/images/readme/structure.svg)<br>**Structure** · 仓库地图 | |
 
 ## 维护与上游
 
