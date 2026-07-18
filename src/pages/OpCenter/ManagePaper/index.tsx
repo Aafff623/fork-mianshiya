@@ -17,7 +17,7 @@ import {
  * 管理试卷
  *
  * @constructor
- * @author liyupi
+ * @maintainer threetwoa
  */
 const ManagePaper: React.FC = () => {
   const actionRef = useRef<ActionType>();

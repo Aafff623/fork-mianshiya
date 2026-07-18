@@ -23,7 +23,7 @@ interface PaperItemProps {
  *
  * @param props
  * @constructor
- * @author liyupi
+ * @maintainer threetwoa
  */
 const PaperItem: React.FC<PaperItemProps> = (props) => {
   const {

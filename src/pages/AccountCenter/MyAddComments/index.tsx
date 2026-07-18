@@ -16,7 +16,7 @@ const DEFAULT_PAGE_PARAMS = {
 /**
  * 我的回答页
  *
- * @author liyupi
+ * @maintainer threetwoa
  */
 const MyAddComments: React.FC = () => {
   const [list, setList] = useState<CommentUserType[]>([]);

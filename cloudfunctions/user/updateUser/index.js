@@ -21,7 +21,7 @@ const EMAIL_REG = /^[_a-z0-9-]+(\.[_a-z0-9-]+)*@[a-z0-9-]+(\.[a-z0-9-]+)*(\.[a-z
  * 更新用户
  * @param event
  * @param context
- * @author liyupi
+ * @maintainer threetwoa
  */
 exports.main = async (event, context) => {
   const {user} = event;

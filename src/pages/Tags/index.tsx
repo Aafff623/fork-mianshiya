@@ -25,7 +25,7 @@ const DEFAULT_PAGE_SIZE = 20;
  * 标签大全列表页
  *
  * @constructor
- * @author liyupi
+ * @maintainer threetwoa
  */
 const Topics: React.FC = () => {
   const initSearchParams: TagSearchParams = {

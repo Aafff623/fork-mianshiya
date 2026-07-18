@@ -11,7 +11,7 @@ const db = app.database();
  * @param event
  * @param context
  * @return {Promise<boolean|*>}
- * @author liyupi
+ * @maintainer threetwoa
  */
 exports.main = async (event, context) => {
   const { questionId } = event;

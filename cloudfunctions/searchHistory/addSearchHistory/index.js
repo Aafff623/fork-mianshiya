@@ -12,7 +12,7 @@ const collection = db.collection('searchHistory');
  * @param event
  * @param context
  * @return {Promise<*|boolean>}
- * @author liyupi
+ * @maintainer threetwoa
  */
 exports.main = async (event, context) => {
   const { content } = event;

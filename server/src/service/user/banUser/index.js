@@ -9,7 +9,7 @@ const db = app.database();
  * 封号 / 解封用户
  * @param event
  * @param context
- * @author liyupi
+ * @maintainer threetwoa
  */
 exports.main = async (event, context) => {
   const { userId } = event;

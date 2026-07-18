@@ -18,7 +18,7 @@ const DEFAULT_PAGE_PARAMS = {
  * 我的收藏
  *
  * @constructor
- * @author liyupi
+ * @maintainer threetwoa
  */
 const MyFavourQuestions: React.FC = () => {
   const [questions, setQuestions] = useState<QuestionType[]>([]);

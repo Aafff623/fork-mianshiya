@@ -13,7 +13,7 @@ interface TopicTabsProps {
  * 专题菜单
  *
  * @constructor
- * @author liyupi
+ * @maintainer threetwoa
  */
 const TopicTabs: React.FC<TopicTabsProps> = (props) => {
   const { onTabClick } = props;

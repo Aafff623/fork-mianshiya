@@ -26,7 +26,7 @@ const DEFAULT_PAGE_PARAMS = {
  *
  * @param props
  * @constructor
- * @author liyupi
+ * @maintainer threetwoa
  */
 const ListMeetQuestionModal: React.FC<ListMeetQuestionModalProps> = (props) => {
   const { visible, question, onClose } = props;

@@ -24,7 +24,7 @@ const MAX_TAG_NUM = 5;
  *
  * @param props
  * @constructor
- * @author liyupi
+ * @maintainer threetwoa
  */
 const AddMeetQuestionModal: React.FC<AddMeetQuestionModalProps> = (props) => {
   const { visible, questionId, onClose, onReload } = props;

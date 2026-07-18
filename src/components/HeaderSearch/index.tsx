@@ -27,7 +27,7 @@ export type HeaderSearchProps = {
  *
  * @param props
  * @constructor
- * @author liyupi
+ * @maintainer threetwoa
  */
 const HeaderSearch: React.FC<HeaderSearchProps> = (props) => {
   const { style, placeholder, value, onChange } = props;

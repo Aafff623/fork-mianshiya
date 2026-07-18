@@ -135,7 +135,7 @@ exports.main = async (event, context) => {
       }
     });
 
-    // [{id: 1, nickName: 鱼皮}, {id: 2, nickName: 鱼皮狗}]
+    // 批量读取评论作者，避免循环中访问数据库。
     const userList = await db
       .collection('user')
       .field(SIMPLE_USER_FIELDS)
@@ -148,7 +148,7 @@ exports.main = async (event, context) => {
         return res.data;
       });
 
-    // { "1": {id: 1, nickName: 鱼皮}, "2": {id: 2, nickName: 鱼皮狗}}
+    // 以 userId 为键组装返回值，用户已删除时保留原评论。
     const userIdInfoMap = {};
     userList &&
       userList.forEach((user) => {

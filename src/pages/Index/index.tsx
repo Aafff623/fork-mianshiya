@@ -1,4 +1,4 @@
-import { Alert, Avatar, Button, Card, Col, Empty, Image, List, message, Row, Space } from 'antd';
+import { Alert, Avatar, Button, Card, Col, Empty, List, message, Row, Space } from 'antd';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'umi';
 import QuestionItem from '@/components/QuestionItem';
@@ -17,8 +17,7 @@ import TagTabList from '@/components/TagTabList';
 import MyInterestUpdateModal from '@/components/MyInterestUpdateModal';
 import { useModel } from '@@/plugin-model/useModel';
 import { GOOD_QUESTION_PRIORITY } from '@/constant/question';
-import { DEFAULT_AVATAR } from '@/constant';
-import Logo from '@/assets/logo.png';
+import { DEFAULT_AVATAR, SYSTEM_LOGO } from '@/constant';
 import { Steps } from 'intro.js-react';
 import UserInfoCardPopover from '@/components/UserInfoCardPopover';
 import UserTitleBar from '@/components/UserTitleBar';
@@ -33,9 +32,8 @@ const ORDERS = {
 };
 
 /**
- * 首页
- *
- * @author liyupi
+ * 聚合推荐题目、标签筛选和学习排行的首页。
+ * 页面请求失败时保留已有内容并通过全局消息告知用户。
  */
 const Index: React.FC = () => {
   const [list, setList] = useState<QuestionType[]>();
@@ -275,15 +273,10 @@ const Index: React.FC = () => {
           />
           <Card title="关于本站">
             <Card.Meta
-              avatar={
-                <Avatar src="https://636f-codenav-8grj8px727565176-1256524210.tcb.qcloud.la/img/1611148904143-1610274081627-%E9%B1%BC%E7%9A%AE.jpg" />
-              }
+              avatar={<Avatar src={SYSTEM_LOGO} />}
               description={
                 <div>
-                  致力于收集面试题目与题解，提供一站式面试备战交流服务，助你成为面试达人！
-                  <a href="https://t.1yb.co/yO1G" target="_blank" rel="noreferrer">
-                    站长鱼皮，腾讯全栈开发者。
-                  </a>
+                  致力于收集面试题目与题解，提供一站式面试备战服务。当前二次开发版本由 threetwoa 维护。
                 </div>
               }
             />
@@ -318,16 +311,6 @@ const Index: React.FC = () => {
                 </List.Item>
               )}
             />
-          </Card>
-          <div style={{ marginBottom: 16 }} />
-          <Card bodyStyle={{ paddingBottom: 16 }}>
-            <a href="https://www.code-nav.cn" target="_blank" rel="noreferrer">
-              <Card.Meta
-                avatar={<Image preview={false} width={64} src={Logo} />}
-                title="编程导航"
-                description="专业全面的编程资源站点，不再求人！"
-              />
-            </a>
           </Card>
         </Col>
       </Row>

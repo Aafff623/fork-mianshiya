@@ -20,7 +20,7 @@ const DEFAULT_PAGE_PARAMS = {
 /**
  * 我的题目页
  *
- * @author liyupi
+ * @maintainer threetwoa
  */
 const MyAddQuestions: React.FC = () => {
   const [list, setList] = useState<QuestionType[]>([]);

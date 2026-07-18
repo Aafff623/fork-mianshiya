@@ -18,7 +18,7 @@ interface QuestionManageBarProps {
  * 题目管理操作栏（仅管理员可用）
  * @param props
  * @constructor
- * @author liyupi
+ * @maintainer threetwoa
  */
 const QuestionManageBar: React.FC<QuestionManageBarProps> = (props) => {
   const { question = {} as QuestionType } = props;

@@ -117,7 +117,7 @@ exports.main = async (event, context) => {
       }
     });
 
-    // [{id: 1, nickName: 鱼皮}, {id: 2, nickName: 鱼皮狗}]
+    // 将评论中的 userId 批量解析为用户摘要，避免客户端再发起 N 次请求。
     const userList = await db
       .collection('user')
       .field({
@@ -134,7 +134,7 @@ exports.main = async (event, context) => {
         return res.data;
       });
 
-    // { "1": {id: 1, nickName: 鱼皮}, "2": {id: 2, nickName: 鱼皮狗}}
+    // 建立 userId 索引，后续回填保持线性复杂度。
     const userIdInfoMap = {};
     userList &&
     userList.forEach((user) => {

@@ -14,7 +14,7 @@ import { DEFAULT_AVATAR } from '@/constant';
  * 管理用户
  *
  * @constructor
- * @author liyupi
+ * @maintainer threetwoa
  */
 const ManagePaper: React.FC = () => {
   const actionRef = useRef<ActionType>();

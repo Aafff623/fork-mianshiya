@@ -1,34 +1,34 @@
-<div align="center">
+<p align="center">
+  <h1 align="center">面试鸭 — 面试题库与备战工作台</h1>
+  <p align="center"><em>围绕搜索、专题、题解、评论与模拟卷组织技术面试学习</em></p>
+</p>
 
-<img src="assets/images/readme/banner.png" alt="面试鸭 banner" width="100%" />
+<p align="center"><img src="assets/images/readme/banner.png" alt="面试鸭 Banner" width="100%"></p>
 
-# 面试鸭
+<p align="center">
+  <img src="https://img.shields.io/badge/React-17-61dafb?style=for-the-badge&labelColor=0f172a" alt="React">
+  <img src="https://img.shields.io/badge/Umi-3-028fe4?style=for-the-badge&labelColor=0f172a" alt="Umi">
+  <img src="https://img.shields.io/badge/CloudBase-Serverless-6366f1?style=for-the-badge&labelColor=0f172a" alt="CloudBase">
+</p>
 
-### 一站式面试刷题与题库共建平台
+<p align="center"><a href="#产品定位">定位</a> · <a href="#能力矩阵">能力</a> · <a href="#快速开始">快速开始</a> · <a href="#架构">架构</a> · <a href="#模块阅读顺序">阅读顺序</a></p>
 
-面向求职者、面试官与学习者的全栈面试题平台，覆盖题目检索、回答、收藏、组卷与内容管理。
+---
 
-[核心能力](#核心能力) · [快速开始](#快速开始) · [工程地图](#工程地图) · [参与贡献](#参与贡献)
+## 产品定位
 
-</div>
+面试鸭是面向技术求职者的面试备战工作台。它将题目、标签、专题、模拟卷和社区互动组织在同一套检索与权限模型下，便于定向练习与二次开发。
 
-> [!NOTE]
-> 这是基于 [liyupi/mianshiya](https://github.com/liyupi/mianshiya) 的学习增强仓库。项目版权与原始业务代码归原作者及贡献者所有；本仓主要补充工程化文档、README 导航和视觉资产。
+## 能力矩阵
 
-## 为什么值得关注
-
-- 可运行的真实工程：包含业务界面、服务或基础设施的完整实现。
-- 清晰的学习主线：先理解产品能力，再沿工程地图进入关键模块。
-- 可持续同步上游：upstream 指向原仓库，origin 指向本增强仓库。
-- 面向贡献者：已补齐 Agent 协作、上下文、交付与决策记录骨架。
-
-## 核心能力
-
-| 维度 | 内容 |
-|---|---|
-| 产品定位 | 一站式面试刷题与题库共建平台 |
-| 工程实现 | React 17 · Umi 3 · Ant Design · Express · CloudBase |
-| 源码导航 | src/ 前端 · server/ Node 服务 · cloudfunctions/ 云函数 |
+| 领域 | 能力 | 主要模块 |
+|---|---|---|
+| 内容 | 题目、题解、标签、专题 | `src/pages/Questions` · `QuestionDetail` |
+| 学习 | 收藏、兴趣、搜索历史、排行 | `src/pages/AccountCenter` |
+| 模拟 | 卷子组织与作答 | `src/pages/Papers` |
+| 互动 | 评论、回复、举报、消息 | `src/components` · `server/src/service` |
+| 治理 | 审核、用户、内容运营 | `src/pages/OpCenter` |
+| 检索 | 条件查询与 Elasticsearch 同步 | `server/src/service/common/esService` |
 
 ## 快速开始
 
@@ -39,34 +39,48 @@ npm install
 npm run start:dev
 ```
 
-> 启动前请检查配置与环境变量示例。数据库、对象存储、模型服务或第三方平台密钥必须使用本地环境变量。
-
-## 工程地图
-
-| 入口 | 用途 |
-|---|---|
-| CONTEXT.md | 项目边界、读码顺序与关键术语 |
-| AGENTS.md | Agent / 贡献者协作约定 |
-| docs/agents/domain.md | 领域与模块说明 |
-| docs/output/prd/readme-diagrams/ | README 视觉契约 |
-| preview-readme.html | 本地 README 预览壳 |
-
-## 上游同步
+常用验证：
 
 ```bash
-git fetch upstream
-git checkout master
-git merge upstream/master
-git push origin master
+npm run tsc
+npm run lint:js
+npm run build
 ```
 
-## 参与贡献
+> 运行完整功能需要配置 CloudBase、Redis、Elasticsearch 以及邮件/存储等外部服务。不要将密钥提交到仓库。
 
-1. 从 master 创建短生命周期分支。
-2. 一次提交只解决一个主题。
-3. 功能变更先写 Issue / PRD；缺陷附复现与验证结果。
-4. 提交前运行受影响模块的测试、构建或静态检查。
+## 架构
 
-## 致谢与许可
+```text
+React / Umi Web
+      ↓ services
+CloudBase Functions 或 Express Server
+      ↓
+Document DB · Redis cache · Elasticsearch · Object Storage
+```
 
-感谢 [程序员鱼皮](https://github.com/liyupi) 与所有上游贡献者。许可证以仓库中的 LICENSE 及上游声明为准。
+| 路径 | 职责 |
+|---|---|
+| `src/pages/` | 页面级数据组装与交互 |
+| `src/components/` | 题目、评论、用户与编辑器组件 |
+| `src/services/` | 前端请求契约 |
+| `cloudfunctions/` | CloudBase 部署单元 |
+| `server/src/service/` | Express 服务对应的业务实现 |
+| `src/models/` | Umi 全局状态与用户会话 |
+
+## 模块阅读顺序
+
+1. `config/routes.ts` — 掌握产品信息架构。
+2. `src/layouts/BasicLayout.tsx` — 了解会话、导航和全局边界。
+3. `src/services/` — 确认前后端数据契约。
+4. `src/pages/Questions` 与 `QuestionDetail` — 阅读核心题库流程。
+5. `server/src/service/` — 对照业务校验、缓存和搜索行为。
+6. `cloudfunctions/` — 需要 Serverless 部署时再阅读对应入口。
+
+## 维护与上游
+
+当前二次开发版本由 **threetwoa** 维护。上游项目为 [liyupi/mianshiya](https://github.com/liyupi/mianshiya)；上游引用仅用于溯源，不代表当前维护身份。
+
+## 许可证
+
+请查看仓库内的 `LICENSE` 与第三方依赖声明。

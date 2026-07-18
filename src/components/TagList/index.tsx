@@ -16,7 +16,7 @@ interface TagListProps {
  * 标签列表
  * @param props
  * @constructor
- * @author liyupi
+ * @maintainer threetwoa
  */
 const TagList: React.FC<TagListProps> = (props) => {
   const { question, style } = props;

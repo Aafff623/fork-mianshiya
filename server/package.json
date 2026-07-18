@@ -9,7 +9,7 @@
     "test": "npm test",
     "dev": "tsc -p tsconfig.json"
   },
-  "author": "yupi",
+  "author": "threetwoa",
   "dependencies": {
     "@cloudbase/manager-node": "^3.12.1",
     "@cloudbase/node-sdk": "^2.5.0",

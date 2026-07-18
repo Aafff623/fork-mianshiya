@@ -1,8 +1,19 @@
 const cloud = require('@cloudbase/node-sdk');
 
+/**
+ * 从部署环境读取登录私钥，避免凭据随源码进入版本库。
+ * 云函数未配置变量时立即失败，防止使用不完整配置继续签发登录票据。
+ */
+function loadLoginCredentials() {
+  if (!process.env.TCB_CUSTOM_LOGIN_KEY_JSON) {
+    throw new Error('Missing TCB_CUSTOM_LOGIN_KEY_JSON');
+  }
+  return JSON.parse(process.env.TCB_CUSTOM_LOGIN_KEY_JSON);
+}
+
 const app = cloud.init({
   env: cloud.SYMBOL_CURRENT_ENV,
-  credentials: require('./tcb_custom_login_key(mianshiya-xx).json'),
+  credentials: loadLoginCredentials(),
 });
 const db = app.database();
 const _ = db.command;

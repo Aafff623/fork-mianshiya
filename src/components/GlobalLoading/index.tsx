@@ -4,7 +4,7 @@ import React from 'react';
 /**
  * 空 Loading 组件，用于按需加载
  *
- * @author liyupi
+ * @maintainer threetwoa
  */
 const GlobalLoading: React.FC = () => {
   return (

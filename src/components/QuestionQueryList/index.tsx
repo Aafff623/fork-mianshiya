@@ -60,7 +60,7 @@ const DEFAULT_PAGE_SIZE = 12;
  *
  * @param props
  * @constructor
- * @author liyupi
+ * @maintainer threetwoa
  */
 const QuestionQueryList: React.FC<QuestionsProps> = (props) => {
   const { searchText, tagKey, pickAble } = props;

@@ -13,7 +13,7 @@ interface TagTabsProps {
  * 标签菜单列表
  *
  * @constructor
- * @author liyupi
+ * @maintainer threetwoa
  */
 const TagTabList: React.FC<TagTabsProps> = (props) => {
   const { onTabClick, activeKey } = props;

@@ -30,7 +30,7 @@ const formItemLayout = {
  *
  * @param props
  * @constructor
- * @author liyupi
+ * @maintainer threetwoa
  */
 const ReportModal: React.FC<ReportModalProps> = (props) => {
   const { visible, reportType, reportResourceId, reportedUserId, onClose } = props;

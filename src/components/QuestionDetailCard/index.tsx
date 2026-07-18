@@ -18,7 +18,7 @@ interface QuestionDetailCardProps {
  * 题目详细信息（只读，给试卷、题目详情等页面使用）
  * @param props
  * @constructor
- * @author liyupi
+ * @maintainer threetwoa
  */
 const QuestionDetailCard: React.FC<QuestionDetailCardProps> = (props) => {
   const { question = {} as QuestionType, showReference = false, showTitle = true, index } = props;

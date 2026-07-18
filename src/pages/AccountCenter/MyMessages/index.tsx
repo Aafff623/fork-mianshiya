@@ -26,7 +26,7 @@ const DEFAULT_PAGE_PARAMS = {
 /**
  * 个人消息页
  *
- * @author liyupi
+ * @maintainer threetwoa
  */
 const MyMessages: React.FC = () => {
   const [list, setList] = useState<MessageType[]>([]);

@@ -13,7 +13,7 @@ interface DebounceSelectProps {
  *
  * @param props
  * @constructor
- * @author liyupi
+ * @maintainer threetwoa
  */
 const DebounceSelect: React.FC<DebounceSelectProps> = (props) => {
   const { debounceTimeout, fetchOptions, placeholder } = props;

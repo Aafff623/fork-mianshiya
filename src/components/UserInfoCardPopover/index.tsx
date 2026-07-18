@@ -15,7 +15,7 @@ interface UserInfoCardPopoverProps {
  * 用户卡片悬浮框
  * @param props
  * @constructor
- * @author yupi
+ * @maintainer threetwoa
  */
 // @ts-ignore
 const UserInfoCardPopover: React.FC<UserInfoCardPopoverProps> = (props) => {

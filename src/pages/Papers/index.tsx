@@ -48,7 +48,7 @@ const DEFAULT_PAGE_SIZE = 12;
  *
  * @param props
  * @constructor
- * @author liyupi
+ * @maintainer threetwoa
  */
 const Papers: React.FC<QuestionsProps> = (props) => {
   const { location } = props;

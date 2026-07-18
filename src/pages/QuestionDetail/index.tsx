@@ -9,7 +9,6 @@ import {
   Typography,
   Tag,
   Button,
-  Image,
   Tooltip,
   Dropdown,
   Menu,
@@ -50,7 +49,7 @@ import {
   QUESTION_TYPE_ENUM,
   QUESTION_DIFFICULTY_COLOR_ENUM,
 } from '@/constant/question';
-import { DEFAULT_AVATAR, YUPI_QR_CODE } from '@/constant';
+import { DEFAULT_AVATAR } from '@/constant';
 import AddMeetQuestionModal from '@/components/AddMeetQuestionModal';
 import QuestionDetailCard from '@/components/QuestionDetailCard';
 import QuestionManageBar from '@/components/QuestionManageBar';
@@ -67,7 +66,7 @@ import './index.less';
 /**
  * 题目详情页
  * @constructor
- * @author liyupi
+ * @maintainer threetwoa
  */
 const QuestionDetail: React.FC = () => {
   const [question, setQuestion] = useState<QuestionType>({} as QuestionType);
@@ -416,14 +415,6 @@ const QuestionDetail: React.FC = () => {
             <div style={{ marginBottom: 24 }} />
             <Card title="相似题目" bodyStyle={{ paddingTop: 12, paddingBottom: 12 }}>
               <SimilarQuestions question={question} />
-            </Card>
-            <div style={{ marginBottom: 24 }} />
-            <Card bodyStyle={{ paddingBottom: 16 }}>
-              <Card.Meta
-                avatar={<Image width={72} src={YUPI_QR_CODE} />}
-                title="关注站长公众号"
-                description="帮助你更轻松地学编程"
-              />
             </Card>
           </Col>
         </Row>

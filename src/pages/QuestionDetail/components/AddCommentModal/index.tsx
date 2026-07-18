@@ -22,7 +22,7 @@ interface AddCommentModalProps {
  *
  * @param props
  * @constructor
- * @author liyupi
+ * @maintainer threetwoa
  */
 const AddCommentModal: React.FC<AddCommentModalProps> = (props) => {
   const { visible, questionId, commentId, onClose, onReload } = props;

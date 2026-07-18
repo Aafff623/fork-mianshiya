@@ -12,7 +12,7 @@ const redis = new Redis({
  * @desc 支持多种操作，私有网络部署和访问
  * @param event
  * @param context
- * @author yupili
+ * @maintainer threetwoa
  */
 exports.main = async (event, context) => {
   const { op, key, value, expireSeconds } = event;

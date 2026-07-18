@@ -52,7 +52,7 @@ const DEFAULT_SHOW_REPLY_NUM = 3;
  *
  * @param props
  * @constructor
- * @author liyupi
+ * @maintainer threetwoa
  */
 const ReplyList: React.FC<ReplyListProps> = forwardRef((props, ref) => {
   const { comment = {} as CommentUserType } = props;

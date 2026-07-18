@@ -21,7 +21,7 @@ interface QuestionsProps {
  *
  * @param props
  * @constructor
- * @author liyupi
+ * @maintainer threetwoa
  */
 const Questions: React.FC<QuestionsProps> = (props) => {
   const { location, match } = props;

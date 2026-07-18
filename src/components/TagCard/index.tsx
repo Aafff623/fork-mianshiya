@@ -19,7 +19,7 @@ interface TagCardProps {
  *
  * @param props
  * @constructor
- * @author liyupi
+ * @maintainer threetwoa
  */
 const TagCard: React.FC<TagCardProps> = (props) => {
   const { tag, loading } = props;

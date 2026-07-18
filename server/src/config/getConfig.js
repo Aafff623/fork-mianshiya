@@ -1,6 +1,6 @@
 /**
  * 获取当前环境的配置
- * @author yupi
+ * @maintainer threetwoa
  */
 let config;
 

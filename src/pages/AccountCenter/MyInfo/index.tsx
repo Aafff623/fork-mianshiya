@@ -18,7 +18,7 @@ const { Title } = Typography;
 /**
  * 个人信息页
  *
- * @author liyupi
+ * @maintainer threetwoa
  */
 export const MyInfo: React.FC = () => {
   const [refresh, setRefresh] = useState<boolean>(false);

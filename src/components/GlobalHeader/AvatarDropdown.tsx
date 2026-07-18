@@ -20,7 +20,7 @@ type GlobalHeaderRightProps = Partial<ConnectProps>;
  *
  * @param props
  * @constructor
- * @author liyupi
+ * @maintainer threetwoa
  */
 const AvatarDropdown: React.FC<GlobalHeaderRightProps> = (props) => {
   const { location } = props;

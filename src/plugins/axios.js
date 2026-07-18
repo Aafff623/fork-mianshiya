@@ -1,6 +1,6 @@
 /**
  * 全局 Axios 配置（加载一次即可）
- * @author yupi
+ * @maintainer threetwoa
  */
 import axios from 'axios';
 import { toLoginPage } from '@/utils/businessUtils';

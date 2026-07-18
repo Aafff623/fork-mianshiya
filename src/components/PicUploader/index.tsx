@@ -33,7 +33,7 @@ interface PicUploaderProps {
 /**
  * 图片上传组件
  *
- * @author yupi
+ * @maintainer threetwoa
  */
 const PicUploader: React.FC<PicUploaderProps> = (props) => {
   const { value, onChange } = props;

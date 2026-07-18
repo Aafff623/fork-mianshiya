@@ -19,7 +19,7 @@ const client = new Client({
  * @param event
  * @param context
  * @return { code, body }
- * @author yupili
+ * @maintainer threetwoa
  */
 exports.main = async (event, context) => {
   const { op, index, id, params = {} } = event;

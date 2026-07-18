@@ -12,7 +12,7 @@ import { useModel } from '@@/plugin-model/useModel';
  * 用户登录
  *
  * @constructor
- * @author liyupi
+ * @maintainer threetwoa
  */
 const Login: React.FC = () => {
   const [type, setType] = useState<string>('scan');
@@ -57,11 +57,11 @@ const Login: React.FC = () => {
         }}
       >
         <Tabs activeKey={type} onChange={setType} centered>
-          <Tabs.TabPane key="scan" tab="微信扫码关注『 面试鸭 』登录" />
+          <Tabs.TabPane key="scan" tab="扫码登录" />
         </Tabs>
         {type === 'scan' && (
           <>
-            <img src={QR_CODE} className={styles.qrcode} alt="关注公众号『 面试鸭 』登录" />
+            <img src={QR_CODE} className={styles.qrcode} alt="登录二维码" />
             <ProFormText
               fieldProps={{
                 size: 'large',
@@ -69,7 +69,7 @@ const Login: React.FC = () => {
                 addonAfter: (
                   <>
                     <Tooltip
-                      title="进入公众号，点一键登录获取动态码"
+                      title="扫描二维码后获取动态码"
                       placement="topRight"
                       defaultVisible
                     >

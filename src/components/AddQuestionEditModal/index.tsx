@@ -23,7 +23,7 @@ interface AddQuestionEditModalProps {
  *
  * @param props
  * @constructor
- * @author liyupi
+ * @maintainer threetwoa
  */
 const AddQuestionEditModal: React.FC<AddQuestionEditModalProps> = (props) => {
   const { visible, questionId, onClose, onReload } = props;

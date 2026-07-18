@@ -42,11 +42,6 @@ export const DEFAULT_AVATAR = `${STORAGE_HOST}/logo.png`;
 export const QR_CODE = `${STORAGE_HOST}/qrcode.jpg`;
 
 /**
- * 鱼皮公众号二维码
- */
-export const YUPI_QR_CODE = `${STORAGE_HOST}/yupi_qrcode.png`;
-
-/**
  * 标语
  */
 export const SLOGAN = '助你成为面试达人';

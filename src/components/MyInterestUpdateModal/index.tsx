@@ -28,7 +28,7 @@ const formItemLayout = {
  *
  * @param props
  * @constructor
- * @author liyupi
+ * @maintainer threetwoa
  */
 const MyInterestUpdateModal: React.FC<MyInterestUpdateModalProps> = (props) => {
   const { visible, onClose, reload } = props;

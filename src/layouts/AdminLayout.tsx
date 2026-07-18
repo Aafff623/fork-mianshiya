@@ -27,7 +27,7 @@ export interface AdminLayoutProps extends ProLayoutProps {
  *
  * @param props
  * @constructor
- * @author liyupi
+ * @maintainer threetwoa
  */
 const AdminLayout: React.FC<AdminLayoutProps> = (props) => {
   const { children } = props;

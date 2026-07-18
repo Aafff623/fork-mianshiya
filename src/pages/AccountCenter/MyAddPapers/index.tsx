@@ -18,7 +18,7 @@ const DEFAULT_PAGE_PARAMS = {
 /**
  * 我的试卷页
  *
- * @author liyupi
+ * @maintainer threetwoa
  */
 const MyAddPapers: React.FC = () => {
   const [list, setList] = useState<PaperType[]>([]);

@@ -83,7 +83,7 @@ exports.main = async (event, context) => {
     }
   });
 
-  // [{id: 1, nickName: 鱼皮}, {id: 2, nickName: 鱼皮狗}]
+  // 批量获取回复作者，减少数据库往返。
   const userList = await db
     .collection('user')
     .field(SIMPLE_USER_FIELDS)
@@ -96,7 +96,7 @@ exports.main = async (event, context) => {
       return res.data;
     });
 
-  // { "1": {id: 1, nickName: 鱼皮}, "2": {id: 2, nickName: 鱼皮狗}}
+  // 使用索引表回填作者摘要，保持查询结果的原始顺序。
   const userIdInfoMap = {};
   userList &&
     userList.forEach((user) => {

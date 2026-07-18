@@ -19,7 +19,7 @@ const DEFAULT_PAGE_PARAMS = {
 /**
  * 题目列表组件
  * @constructor
- * @author yupi
+ * @maintainer threetwoa
  */
 const QuestionList: React.FC<QuestionListProps> = (props) => {
   const { searchParams } = props;

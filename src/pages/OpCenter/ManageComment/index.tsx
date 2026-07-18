@@ -12,7 +12,7 @@ import RichTextViewer from '@/components/RichTextViewer';
  * 审核回答
  *
  * @constructor
- * @author liyupi
+ * @maintainer threetwoa
  */
 const ManageComment: React.FC = () => {
   const actionRef = useRef<ActionType>();

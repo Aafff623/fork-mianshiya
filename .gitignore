@@ -25,6 +25,7 @@ pnpm-lock.yaml
 # visual studio code
 .history
 *.log
+tcb_custom_login_key*.json
 functions/*
 .temp/**
 

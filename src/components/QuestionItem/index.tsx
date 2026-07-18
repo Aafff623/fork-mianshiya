@@ -50,7 +50,7 @@ interface QuestionItemProps {
  *
  * @param props
  * @constructor
- * @author liyupi
+ * @maintainer threetwoa
  */
 const QuestionItem: React.FC<QuestionItemProps> = (props) => {
   const {

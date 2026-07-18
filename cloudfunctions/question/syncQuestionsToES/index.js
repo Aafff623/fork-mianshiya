@@ -11,7 +11,7 @@ const _ = db.command;
  * 定期同步数据库的题目到 ES（每分钟）
  * @param event
  * @param context
- * @author liyupi
+ * @maintainer threetwoa
  */
 exports.main = async (event, context) => {
   // 查询近 5 分钟内的数据

@@ -15,7 +15,7 @@ import type { CurrentUser } from '@/models/user';
 /**
  * 举报管理
  *
- * @author yupi
+ * @maintainer threetwoa
  */
 const ManageReport: React.FC = () => {
   const actionRef = useRef<ActionType>();

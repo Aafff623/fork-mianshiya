@@ -55,7 +55,7 @@ interface CommentItemProps {
  *
  * @param props
  * @constructor
- * @author liyupi
+ * @maintainer threetwoa
  */
 const CommentItem: React.FC<CommentItemProps> = (props) => {
   const { comment = {} as CommentUserType, onDelete, showQuestion = false } = props;

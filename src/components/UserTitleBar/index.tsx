@@ -13,7 +13,7 @@ interface UserTitleBarProps {
  * 用户标题栏
  * @param props
  * @constructor
- * @author yupi
+ * @maintainer threetwoa
  */
 const UserTitleBar: React.FC<UserTitleBarProps> = (props) => {
   const { user } = props;
