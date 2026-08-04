@@ -4,13 +4,13 @@
 
 ```text
 GitHub Issue
-  → report（不确定性较高时）
-  → PRD / acceptance criteria
-  → handoff
+  → docs/outputs/report/{theme}/        # 不确定性较高时
+  → docs/outputs/prd/{theme}/prd.md     # 验收条件；未批准不写功能代码
+  → docs/outputs/handoff/{theme}/       # 覆盖式快照
   → implementation
   → targeted verification
-  → review
-  → commit + commit-history
+  → review【停】
+  → commit + docs/outputs/commit-history/{branch}/YYYY-MM-DD.md
 ```
 
 ## 规模判断
@@ -26,4 +26,4 @@ GitHub Issue
 
 ## 当前项目验证
 
-`npm run tsc；npm run build；server 目录执行 npm test（依赖准备完成后）`
+`npm run tsc`；`npm run build`；`server` 目录执行 `npm test`（依赖准备完成后）。

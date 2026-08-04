@@ -11,7 +11,7 @@
   <img src="https://img.shields.io/badge/CloudBase-Serverless-6366f1?style=for-the-badge&labelColor=0f172a" alt="CloudBase">
 </p>
 
-<p align="center"><a href="#产品定位">定位</a> · <a href="#能力矩阵">能力</a> · <a href="#快速开始">快速开始</a> · <a href="#架构">架构</a> · <a href="#模块阅读顺序">阅读顺序</a></p>
+<p align="center"><a href="#产品定位">定位</a> · <a href="#能力矩阵">能力</a> · <a href="#preview">Preview</a> · <a href="#产品画册">Showcase</a> · <a href="#快速开始">快速开始</a> · <a href="#架构">架构</a> · <a href="#关键文档">文档</a></p>
 
 ---
 
@@ -91,7 +91,30 @@ Document DB · Redis cache · Elasticsearch · Object Storage
 5. `server/src/service/` — 对照业务校验、缓存和搜索行为。
 6. `cloudfunctions/` — 需要 Serverless 部署时再阅读对应入口。
 
+## Preview
+
+本仓是单产品 Web 应用，**不**单独建资产 Gallery Preview 站；本地用 README 预览壳核对文档排版。
+
+### 启动
+
+```bash
+# 仓库根目录
+python -m http.server 4310
+# 浏览器打开
+# http://127.0.0.1:4310/preview-readme.html
+```
+
+必须经 HTTP 打开；`file://` 无法 `fetch` README。
+
+### 怎么浏览
+
+1. 打开预览壳，确认 Banner / 能力表 / 架构图渲染正常。
+2. 点「重新加载」刷新刚改的 README。
+3. 产品界面演示见下方 Showcase（非 Preview 站）。
+
 ## 产品画册
+
+Showcase（产品主链路 / 组件预览；真机全链路截图待联调环境补充）：
 
 | 试题列表组件预览 |
 |:---:|
@@ -108,6 +131,19 @@ Document DB · Redis cache · Elasticsearch · Object Storage
 | [![Features](assets/images/readme/features.png)](assets/images/readme/features.svg)<br>**Features** · 核心能力 | [![Architecture](assets/images/readme/architecture.png)](assets/images/readme/architecture.svg)<br>**Architecture** · 系统边界 |
 | [![Tech Stack](assets/images/readme/tech-stack.png)](assets/images/readme/tech-stack.svg)<br>**Tech Stack** · 技术分层 | [![Workflow](assets/images/readme/workflow.png)](assets/images/readme/workflow.svg)<br>**Workflow** · 主链路 |
 | [![Structure](assets/images/readme/structure.png)](assets/images/readme/structure.svg)<br>**Structure** · 仓库地图 | |
+
+## 关键文档
+
+| 文件 | 职责 |
+|---|---|
+| `CONTEXT.md` | 领域事实、技术栈、风险 |
+| `LANGUAGES.md` | Agent 共享用词 |
+| `AGENTS.md` | Agent 硬约束与任务流 |
+| `CLAUDE.md` | 维护协议与三层加载 |
+| `docs/agents/workflow.md` | Issue → PRD → handoff → Review |
+| `docs/adr/` | 架构决策 |
+| `docs/outputs/` | report / prd / handoff / commit-history |
+| `assets/README.md` | 媒体约定 |
 
 ## 维护与上游
 

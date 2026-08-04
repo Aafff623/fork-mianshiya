@@ -4,18 +4,18 @@
 
 | 路径 | 状态 | 用途 |
 |---|---|---|
-| `images/readme/features.{png,svg}` | active | 核心能力总览；PNG 展示、SVG 源稿 |
+| `images/readme/banner.png` | active | GitHub README 3:1 页首视觉 |
+| `images/readme/features.{png,svg}` | active | 核心能力总览 |
 | `images/readme/architecture.{png,svg}` | active | 系统分层和依赖方向 |
 | `images/readme/tech-stack.{png,svg}` | active | 技术栈分层 |
 | `images/readme/workflow.{png,svg}` | active | 用户与系统主链路 |
 | `images/readme/structure.{png,svg}` | active | 仓库目录和模块职责 |
-| `images/readme/banner.png` | active | 面试鸭 的 GitHub README 3:1 页首视觉 |
-| `images/avatar/` | reserved | 维护者或产品头像；没有审核过的真实资产前保持空 |
-| `images/icon/` | reserved | 产品图标；优先使用可编辑源文件并记录许可证 |
-| `video/` | reserved | 演示视频；提交前检查体积与隐私 |
-| `theme/ppt/` | reserved | 路演或教学演示文稿 |
-| `theme/script/` | reserved | 演示逐字稿、录屏脚本 |
-| `backup/` | reserved | 外部资产的只读备份，不放运行时依赖 |
+| `images/avatar/` | 按需 | 有审核过的真实资产再建 |
+| `images/icon/` | 按需 | 产品图标 |
+| `video/` | 按需 | 演示视频 |
+| `ppt/` | 按需 | 路演或教学演示文稿 |
+| `speeches/` | 按需 | 演示逐字稿、录屏脚本 |
+| `backup/` | 按需 | 外部资产只读备份，不放运行时依赖 |
 
 ## 视觉语言
 
@@ -30,4 +30,5 @@
 2. 每项外部资产记录来源、许可证和获取日期。
 3. 不提交含账号、密钥、用户信息的截图。
 4. 大视频优先发布到 Release/对象存储，仓库保留封面和链接。
-5. 替换现有资产时保留可回滚版本或在 commit-history 记录生成 Prompt。
+5. 替换现有资产时保留可回滚版本或在 `docs/outputs/commit-history/` 记录生成 Prompt。
+6. 旧路径 `assets/theme/{ppt,script}/` 已迁移为 `assets/ppt/` · `assets/speeches/`。
