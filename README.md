@@ -80,9 +80,24 @@ Document DB · Redis cache · Elasticsearch · Object Storage
 | `server/src/service/` | Express 服务对应的业务实现 |
 | `src/models/` | Umi 全局状态与用户会话 |
 
-## 模块阅读顺序
+## 目录结构
 
 <p align="center"><img src="assets/images/readme/structure.png" alt="仓库目录结构" width="100%"></p>
+
+```text
+fork-mianshiya/
+├── src/                 # React / Umi Web（pages · components · services · models）
+├── config/              # 路由与运行配置（含 routes.ts）
+├── server/              # Express 业务实现（与云函数域镜像）
+├── cloudfunctions/      # CloudBase 部署单元
+├── docs/                # agents · adr · glossary · knowledge · outputs
+├── assets/images/readme/# README 契约配图
+├── preview-readme.*     # README 本地预览壳（端口 4310）
+├── AGENTS.md · CONTEXT.md · LANGUAGES.md · CLAUDE.md
+└── README.md
+```
+
+### 模块阅读顺序
 
 1. `config/routes.ts` — 掌握产品信息架构。
 2. `src/layouts/BasicLayout.tsx` — 了解会话、导航和全局边界。
@@ -93,7 +108,7 @@ Document DB · Redis cache · Elasticsearch · Object Storage
 
 ## Preview
 
-本仓是单产品 Web 应用，**不**单独建资产 Gallery Preview 站；本地用 README 预览壳核对文档排版。
+本仓是单产品 Web 应用，**不**单独建资产 Gallery Preview 站（故无 `preview-shell.png`）；本地用 README 预览壳核对文档排版。Preview ≠ Showcase。
 
 ### 启动
 
@@ -114,14 +129,24 @@ python -m http.server 4310
 
 ## 产品画册
 
-Showcase（产品主链路 / 组件预览；真机全链路截图待联调环境补充）：
+Showcase：回答「产品主链路长什么样」。真机全链路截图待联调后落盘为 `assets/images/readme/showcase-*.png`。
+
+### 推荐演示路径
+
+| 步骤 | 路由 / 入口 | 预期 |
+|---|---|---|
+| 1 | `/questions` | 题库列表与筛选 |
+| 2 | 题目详情页 | 题解阅读与评论入口 |
+| 3 | `/papers` | 模拟卷浏览 / 组卷 |
+| 4 | `/op`（需 admin） | 运营审核闭环 |
+
+### 现有预览（占位）
 
 | 试题列表组件预览 |
 |:---:|
 | [![试题列表组件](src/components/ExamQuestionList/preview.png)](src/components/ExamQuestionList/preview.png) |
 
-> 完整产品实机图应由可运行环境重新截图；二维码、账号和用户数据必须脱敏。
-
+> 完整产品实机图应由可运行环境重新截图；二维码、账号和用户数据必须脱敏。勿用文生图伪造 Showcase。
 ## 视觉画册
 
 点击缩略图可查看原始矢量图：

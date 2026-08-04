@@ -10,12 +10,12 @@
 | `images/readme/tech-stack.{png,svg}` | active | 技术栈分层 |
 | `images/readme/workflow.{png,svg}` | active | 用户与系统主链路 |
 | `images/readme/structure.{png,svg}` | active | 仓库目录和模块职责 |
-| `images/avatar/` | 按需 | 有审核过的真实资产再建 |
-| `images/icon/` | 按需 | 产品图标 |
-| `video/` | 按需 | 演示视频 |
-| `ppt/` | 按需 | 路演或教学演示文稿 |
-| `speeches/` | 按需 | 演示逐字稿、录屏脚本 |
-| `backup/` | 按需 | 外部资产只读备份，不放运行时依赖 |
+| `images/readme/preview-shell.png` | **省略** | 本仓无资产 Gallery Preview 站 |
+| `images/readme/showcase-*.png` | 待联调 | 产品实机相册；现用组件 `preview.png` 占位 |
+| `images/avatar/` · `images/icon/` | 按需 | 有真实资产再建，**不用 `.gitkeep` 占位** |
+| `video/` · `ppt/` · `speeches/` · `backup/` | 按需 | 有内容再建；backup 只读 |
+
+契约 brief / prompts：`docs/outputs/prd/readme-diagrams/`。
 
 ## 视觉语言
 
@@ -32,3 +32,4 @@
 4. 大视频优先发布到 Release/对象存储，仓库保留封面和链接。
 5. 替换现有资产时保留可回滚版本或在 `docs/outputs/commit-history/` 记录生成 Prompt。
 6. 旧路径 `assets/theme/{ppt,script}/` 已迁移为 `assets/ppt/` · `assets/speeches/`。
+7. **禁止**为空槽位添加 `.gitkeep`；用到时再建目录。

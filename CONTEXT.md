@@ -74,8 +74,9 @@ React / Umi Web → services → CloudBase Functions 或 Express(/api)
 - `origin` → `Aafff623/fork-mianshiya`；`upstream` → `liyupi/mianshiya`。
 - 单 CONTEXT：根 `CONTEXT.md` + `docs/adr/`（无 `CONTEXT-MAP.md`）。
 - Issue tracker：GitHub Issues（见 `docs/agents/issue-tracker.md`）。
-- README 本地预览壳：根目录 `preview-readme.{html,css,js}`，端口 `4310`。
-- 本仓无独立资产 Gallery Preview 站；产品演示用 Showcase / 组件预览图。
+- README 本地预览壳：根目录 `preview-readme.{html,css,js}`，端口 `4310`（含 `window.__PREVIEW_README__`）。
+- 本仓无独立资产 Gallery Preview 站（省略 `preview-shell.png`）；产品演示用 Showcase / 组件预览图。
+- project-init 五维评估：`docs/outputs/report/project-init/assessment.md`（2026-08-05 细致版）。
 
 ## 关键风险
 
