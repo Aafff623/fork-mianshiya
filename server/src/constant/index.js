@@ -52,6 +52,33 @@ const SIMPLE_USER_FIELDS = {
 };
 
 /**
+ * 当前登录用户信息（/user/current）允许返回的字段白名单
+ * 刻意排除 email、unionId、openid、captcha 等敏感或凭据类字段
+ * @type {Record<string, boolean>}
+ */
+const CURRENT_USER_SAFE_FIELDS = {
+  _id: true,
+  avatarUrl: true,
+  nickName: true,
+  gender: true,
+  jobStatus: true,
+  city: true,
+  province: true,
+  country: true,
+  language: true,
+  authority: true,
+  extraAuthority: true,
+  favourQuestionIds: true,
+  thumbCommentIds: true,
+  interests: true,
+  score: true,
+  profile: true,
+  lastLoginTime: true,
+  _createTime: true,
+  _updateTime: true,
+};
+
+/**
  * 永封 IP
  * @type {string[]}
  */
@@ -66,6 +93,7 @@ module.exports = {
   BLACK_IP_LIST,
   ADD_USER_SCORE_REASON,
   SIMPLE_USER_FIELDS,
+  CURRENT_USER_SAFE_FIELDS,
   WEB_HOST,
   COS_HOST,
 };

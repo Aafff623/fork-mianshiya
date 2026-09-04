@@ -1,5 +1,11 @@
 const app = require('../../../app');
 const cheerio = require("cheerio");
+// 消息正文会以前端 dangerouslySetInnerHTML 渲染，入库前必须过滤 XSS
+const xss = require('xss');
+const { getLoginUser } = require('../../user/userService');
+const { isAdminUser } = require('../../../utils/bUtils');
+const MyError = require('../../../exception');
+const { FORBIDDEN_ERROR_CODE } = require('../../../exception/errorCode');
 
 const db = app.database();
 const sendMail = require('../../common/sendEmail/index').main;
@@ -44,11 +50,11 @@ exports.main = async (event, context) => {
     ).catch((e) => console.log('发送邮件失败', e));
   }
 
-  // 封装数据
+  // 封装数据（title / content 入库前统一过滤，防止存储型 XSS）
   const data = {
     toUserId,
-    title,
-    content,
+    title: xss(title),
+    content: xss(content ?? ''),
     fromUserId: 0,
     status: 0,
     type: 0,
@@ -69,4 +75,20 @@ exports.main = async (event, context) => {
       console.error('addMessage error', e);
       return false;
     });
+};
+
+/**
+ * 管理员手动投递消息（HTTP 路由专用入口）
+ * 系统内部通知（审核、评论、回复等）仍直调上方 main，不受此鉴权限制
+ * @param event
+ * @param context
+ */
+exports.adminMain = async (event, context) => {
+  // 获取当前登录用户
+  const currentUser = await getLoginUser(context);
+  // 仅管理员可操作
+  if (!isAdminUser(currentUser)) {
+    throw new MyError(FORBIDDEN_ERROR_CODE, '禁止访问');
+  }
+  return exports.main(event, context);
 };

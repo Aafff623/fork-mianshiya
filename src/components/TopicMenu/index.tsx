@@ -22,7 +22,8 @@ const TopicTabs: React.FC<TopicTabsProps> = (props) => {
 
   const loadData = async () => {
     const res = await searchTopics({
-      pageSize: 100,
+      // pageSize 不得超过 20：服务端反爬会把 pageSize=100 的请求 IP 拉黑，且搜索接口对 pageSize>20 返回空
+      pageSize: 20,
       pageNum: 1,
     });
     if (res) {

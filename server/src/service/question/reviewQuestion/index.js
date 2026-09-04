@@ -41,14 +41,16 @@ exports.main = async (event, context) => {
     return false;
   }
 
+  // 是否为题目创建者自审
+  const isSelfReview = originQuestion.userId === currentUser._id;
   // 是否允许操作
   let canOp = false;
   // 管理员可操作
   if (isAdminUser(currentUser)) {
     canOp = true;
   }
-  // 如果是题目的创建者，可操作
-  if (originQuestion.userId === currentUser._id) {
+  // 如果是题目的创建者，可操作（仅限撤回 / 拒绝，不能自审通过）
+  if (isSelfReview) {
     canOp = true;
   }
   // 有对应标签权限，也可操作
@@ -61,6 +63,11 @@ exports.main = async (event, context) => {
     canOp = true;
   }
   if (!canOp) {
+    return false;
+  }
+  // 创建者不能自审通过，防止自审自批刷积分；仅允许自行撤回（reviewStatus = 2）
+  if (isSelfReview && reviewStatus === 1) {
+    console.log(`cannot self review pass, questionId = ${questionId}, userId = ${currentUser._id}`);
     return false;
   }
 
@@ -80,8 +87,8 @@ exports.main = async (event, context) => {
         reviewMessage,
         publishTime,
       );
-      // 第一次审核通过，用户加积分
-      if (res && firstPassReview && userId) {
+      // 第一次审核通过，用户加积分（自审通过不发积分，双保险）
+      if (res && firstPassReview && userId && !isSelfReview) {
         let res1 = await addUserScore(
           {
             userId,

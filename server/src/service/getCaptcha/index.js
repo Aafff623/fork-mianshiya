@@ -1,22 +1,29 @@
-const cloud = require('@cloudbase/node-sdk');
-const randomString = require('random-string');
+const crypto = require('crypto');
+// 复用全局 CloudBase 实例（与其他 server 服务一致）
+const app = require('../../app');
 
-const app = cloud.init({
-  env: cloud.SYMBOL_CURRENT_ENV,
-});
+/**
+ * 生成 6 位小写随机码（等价 random-string({ length: 6 }).toLowerCase()，免新增依赖）
+ * @returns {string}
+ */
+function generateCaptcha() {
+  return crypto.randomInt(0, 36 ** 6).toString(36).padStart(6, '0');
+}
 
 /**
  * 获取动态码（用户注册）
+ * 兼容两种入参：云函数事件（queryStringParameters）与 Express body/query
  * @param event
  */
 exports.main = async (event, context) => {
-  let { userInfo, unionId, from, mpOpenId, mnOpenId } = event.queryStringParameters;
+  let { userInfo, unionId, from, mpOpenId, mnOpenId } = event.queryStringParameters || event;
   console.log(userInfo);
 
   if (typeof userInfo === 'string') {
     userInfo = JSON.parse(userInfo);
   }
 
+  // 校验来源
   if (!userInfo || !unionId || !['mp', 'mn'].includes(from)) {
     return {
       code: 401,
@@ -46,7 +53,7 @@ exports.main = async (event, context) => {
   // 生成 10 分钟有效且唯一的验证码
   let captcha;
   while (true) {
-    captcha = randomString({ length: 6 }).toLowerCase();
+    captcha = generateCaptcha();
     // 防止冲突
     const tmpUser = await db
       .collection('user')

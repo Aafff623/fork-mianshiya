@@ -1,4 +1,6 @@
 const app = require('../../app');
+// 复用 server 的 Redis 连接做登录限流；redisService 云函数在当前 Node 部署形态不存在
+const { redisClient, getClientIp } = require('../../server');
 const { FORBIDDEN_CODE } = require('../../constant');
 const { isValidUser } = require('../../utils/bUtils');
 const { FORBIDDEN_ERROR_CODE } = require('../../exception/errorCode');
@@ -13,24 +15,26 @@ const _ = db.command;
  * @param context
  */
 exports.main = async (event, context) => {
-  const clientIp = context.ip;
+  // 用 XFF 等头取真实来源 IP，避免网关部署下退化为网关 IP 导致全站共享节流；
+  // 取舍：XFF 可被客户端伪造，仅在信任网关会覆写 XFF 的部署下用作限流依据
+  const clientIp = getClientIp(context);
   const { captcha } = event;
   if (!captcha) {
     console.error(`captcha is null, ip = ${clientIp}`);
     return null;
   }
-  // 限流
-  const getLock = await app
-    .callFunction({
-      name: 'redisService',
-      data: {
-        op: 'setnx',
-        key: `login_${clientIp}`,
-        value: 1,
-        expireSeconds: 3,
-      },
-    })
-    .then((tmpRes) => tmpRes.result);
+  // 限流：同一 IP 3 秒内只允许一次登录尝试（SETNX + 过期）
+  const getLock = await new Promise((resolve) => {
+    redisClient.set(`login_${clientIp}`, '1', 'EX', 3, 'NX', (err, reply) => {
+      if (err) {
+        // Redis 异常时放行并告警，避免外部依赖故障导致登录不可用
+        console.error(`login rateLimit redis error, ip = ${clientIp}`, err);
+        resolve(true);
+        return;
+      }
+      resolve(reply === 'OK');
+    });
+  });
   if (!getLock) {
     console.error(`cannot getLock, ip = ${clientIp}`);
     return FORBIDDEN_CODE;

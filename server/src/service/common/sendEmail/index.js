@@ -17,7 +17,16 @@
  */
 
 const nodemailer = require('nodemailer');
-const transporter_config = require('./transporter.json');
+// 优先加载真实 SMTP 凭据 transporter.json（不入库）；缺失时回退示例配置并告警，避免模块加载即崩
+let transporter_config;
+try {
+  transporter_config = require('./transporter.json');
+} catch (e) {
+  console.warn(
+    '未找到 transporter.json（SMTP 凭据），已回退 transporter.example.json；真实发信前请放置该文件（参考 transporter.example.json）',
+  );
+  transporter_config = require('./transporter.example.json');
+}
 exports.main = async (event, context) => {
   const { to, subject, content } = event;
   if (!to || !subject || !content) {

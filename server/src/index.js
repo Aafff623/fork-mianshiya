@@ -4,6 +4,8 @@ const { CloudBaseRunServer } = require('./server');
 const server = new CloudBaseRunServer();
 
 // 注册路由
+// 动态码（用户注册登录）
+server.setRoute('/getCaptcha', require('./service/getCaptcha/index.js').main);
 // 登录
 server.setRoute('/login', require('./service/login/index.js').main);
 server.setRoute('/logout', require('./service/logout/index.js').main);
@@ -98,7 +100,8 @@ server.setRoute('/user/ban', require('./service/user/banUser/index.js').main);
 server.setRoute('/user/search', require('./service/user/searchUsers/index.js').main);
 
 // 消息
-server.setRoute('/message/add', require('./service/message/addMessage/index.js').main);
+// /message/add 为管理员手动投递入口（adminMain 含鉴权）；系统通知走 service 层直调 main，不受影响
+server.setRoute('/message/add', require('./service/message/addMessage/index.js').adminMain);
 server.setRoute('/message/update', require('./service/message/updateMessage/index.js').main);
 server.setRoute(
   '/message/update/all',

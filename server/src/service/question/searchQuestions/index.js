@@ -167,6 +167,7 @@ exports.main = async (event, context) => {
     });
   }
 
+  // esService 云函数在当前 Node 部署形态可能不存在，调用失败时降级为空结果而不是 500
   const res = await app
     .callFunction({
       name: 'esService',
@@ -176,10 +177,17 @@ exports.main = async (event, context) => {
         params: queryData,
       },
     })
-    .catch((e) => console.log(e));
+    .catch((e) => {
+      console.error('searchQuestions esService callFunction error', e);
+      return null;
+    });
 
   if (res?.result?.code !== 200) {
-    throw new Error('res searchQuestions error', res);
+    console.warn('searchQuestions esService unavailable, degraded to empty result');
+    return {
+      total: 0,
+      data: [],
+    };
   }
 
   const data = [];
