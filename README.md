@@ -11,7 +11,7 @@
   <img src="https://img.shields.io/badge/CloudBase-Serverless-6366f1?style=for-the-badge&labelColor=0f172a" alt="CloudBase">
 </p>
 
-<p align="center"><a href="#产品定位">定位</a> · <a href="#能力矩阵">能力</a> · <a href="#preview">Preview</a> · <a href="#产品画册">Showcase</a> · <a href="#快速开始">快速开始</a> · <a href="#架构">架构</a> · <a href="#关键文档">文档</a></p>
+<p align="center"><a href="#产品定位">定位</a> · <a href="#能力矩阵">能力</a> · <a href="#产品画册">Showcase</a> · <a href="#快速开始">快速开始</a> · <a href="#架构">架构</a> · <a href="#关键文档">文档</a></p>
 
 ---
 
@@ -90,10 +90,9 @@ fork-mianshiya/
 ├── config/              # 路由与运行配置（含 routes.ts）
 ├── server/              # Express 业务实现（与云函数域镜像）
 ├── cloudfunctions/      # CloudBase 部署单元
-├── docs/                # agents · adr · glossary · knowledge · outputs
+├── docs/                # adr（架构决策）
 ├── assets/images/readme/# README 契约配图
-├── preview-readme.*     # README 本地预览壳（端口 4310）
-├── AGENTS.md · CONTEXT.md · LANGUAGES.md · CLAUDE.md
+├── AGENTS.md · CONTEXT.md · CLAUDE.md
 └── README.md
 ```
 
@@ -105,27 +104,6 @@ fork-mianshiya/
 4. `src/pages/Questions` 与 `QuestionDetail` — 阅读核心题库流程。
 5. `server/src/service/` — 对照业务校验、缓存和搜索行为。
 6. `cloudfunctions/` — 需要 Serverless 部署时再阅读对应入口。
-
-## Preview
-
-本仓是单产品 Web 应用，**不**单独建资产 Gallery Preview 站（故无 `preview-shell.png`）；本地用 README 预览壳核对文档排版。Preview ≠ Showcase。
-
-### 启动
-
-```bash
-# 仓库根目录
-python -m http.server 4310
-# 浏览器打开
-# http://127.0.0.1:4310/preview-readme.html
-```
-
-必须经 HTTP 打开；`file://` 无法 `fetch` README。
-
-### 怎么浏览
-
-1. 打开预览壳，确认 Banner / 能力表 / 架构图渲染正常。
-2. 点「重新加载」刷新刚改的 README。
-3. 产品界面演示见下方 Showcase（非 Preview 站）。
 
 ## 产品画册
 
@@ -161,13 +139,10 @@ Showcase：回答「产品主链路长什么样」。真机全链路截图待联
 
 | 文件 | 职责 |
 |---|---|
-| `CONTEXT.md` | 领域事实、技术栈、风险 |
-| `LANGUAGES.md` | Agent 共享用词 |
-| `AGENTS.md` | Agent 硬约束与任务流 |
-| `CLAUDE.md` | 维护协议与三层加载 |
-| `docs/agents/workflow.md` | Issue → PRD → handoff → Review |
+| `CONTEXT.md` | 领域事实、运行断链、风险与 backlog |
+| `AGENTS.md` | Agent 硬约束与验证方式 |
+| `CLAUDE.md` | 指向 AGENTS / CONTEXT 的加载入口 |
 | `docs/adr/` | 架构决策 |
-| `docs/outputs/` | report / prd / handoff / commit-history |
 | `assets/README.md` | 媒体约定 |
 
 ## 维护与上游

@@ -17,7 +17,6 @@ yarn-error.log
 
 /coverage
 .idea
-package-lock.json
 pnpm-lock.yaml
 *bak
 
@@ -28,6 +27,13 @@ pnpm-lock.yaml
 tcb_custom_login_key*.json
 functions/*
 .temp/**
+
+# 敏感配置：本地真实凭据一律不入库
+.env
+**/transporter.json
+
+# 本地临时工作区
+temp/
 
 # umi
 .umi
